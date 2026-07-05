@@ -1,0 +1,146 @@
+{
+  "theme_archetype": {
+    "primary_archetype": "Archetype 4 (Swiss/High-Contrast) & Archetype 5 (Luxury)",
+    "description": "A premium enterprise automotive dashboard mimicking Tesla/Mercedes-Benz internal tools. Utilizes 'Liquid Glass' UI (glassmorphism) over a deep, OLED-friendly dark background.",
+    "theme": "dark"
+  },
+  "colors": {
+    "background": "#0F172A",
+    "primary": "#2563EB",
+    "secondary": "#FFFFFF",
+    "surface": {
+      "glass_base": "bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.3)]",
+      "glass_hover": "hover:bg-white/10",
+      "glass_active": "active:bg-white/15",
+      "solid_dark": "bg-[#0B1120]"
+    },
+    "text": {
+      "primary": "text-white",
+      "secondary": "text-slate-400",
+      "accent": "text-blue-500"
+    },
+    "status": {
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "error": "#EF4444",
+      "offline": "#64748B"
+    }
+  },
+  "typography": {
+    "font_family": "'Poppins', sans-serif",
+    "hierarchy": {
+      "h1": "text-3xl md:text-4xl font-semibold tracking-tight text-white",
+      "h2": "text-2xl md:text-3xl font-semibold tracking-tight text-white",
+      "h3": "text-xl font-medium tracking-tight text-white",
+      "card_value": "text-3xl font-bold tracking-tighter text-white",
+      "body": "text-base font-normal text-slate-300",
+      "small_label": "text-xs font-medium tracking-[0.1em] uppercase text-slate-400"
+    }
+  },
+  "layout_spacing": {
+    "dashboard_grid": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6",
+    "bento_spans": {
+      "stat_card": "col-span-1",
+      "camera_feed": "col-span-1 md:col-span-2 lg:col-span-2 row-span-2",
+      "chart_section": "col-span-1 md:col-span-2 lg:col-span-2",
+      "table_section": "col-span-1 md:col-span-2 lg:col-span-4"
+    },
+    "padding": {
+      "container": "p-6 md:p-8",
+      "card": "p-6"
+    }
+  },
+  "components": {
+    "sidebar": {
+      "style": "fixed left-0 top-0 h-full w-64 bg-[#0F172A]/80 backdrop-blur-2xl border-r border-white/10 z-40",
+      "link_normal": "flex items-center gap-3 px-4 py-3 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-all",
+      "link_active": "flex items-center gap-3 px-4 py-3 rounded-lg text-white bg-blue-600/20 border border-blue-500/30 shadow-[inset_0_0_12px_rgba(37,99,235,0.2)]"
+    },
+    "top_navbar": {
+      "style": "sticky top-0 w-full h-16 flex items-center justify-between px-8 bg-[#0F172A]/60 backdrop-blur-xl border-b border-white/10 z-30"
+    },
+    "stat_card": {
+      "wrapper": "flex flex-col justify-between rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 p-6 shadow-lg",
+      "icon_container": "w-10 h-10 rounded-full bg-blue-600/20 flex items-center justify-center text-blue-500 mb-4"
+    },
+    "live_camera_placeholder": {
+      "wrapper": "relative w-full h-full min-h-[300px] rounded-2xl bg-black overflow-hidden border border-white/10 group",
+      "overlay": "absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40",
+      "live_indicator": "absolute top-4 right-4 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10",
+      "dot": "w-2 h-2 rounded-full bg-red-500 animate-pulse"
+    },
+    "table": {
+      "wrapper": "w-full rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 overflow-hidden",
+      "header": "bg-white/5 border-b border-white/10 text-slate-400 font-medium text-sm",
+      "row": "border-b border-white/5 hover:bg-white/5 transition-colors text-slate-300 text-sm",
+      "badges": {
+        "base": "px-2.5 py-1 rounded-full text-xs font-medium border",
+        "green": "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+        "yellow": "bg-amber-500/10 text-amber-400 border-amber-500/20",
+        "gray": "bg-slate-500/10 text-slate-400 border-slate-500/20"
+      }
+    },
+    "buttons": {
+      "primary": "px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-medium transition-colors focus:ring-2 focus:ring-blue-500/50",
+      "secondary": "px-4 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white font-medium border border-white/10 transition-colors"
+    },
+    "modal": {
+      "overlay": "fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4",
+      "content": "bg-[#0F172A] border border-white/10 rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden"
+    }
+  },
+  "animations": {
+    "engine": "framer-motion",
+    "page_load": {
+      "initial": { "opacity": 0, "y": 10 },
+      "animate": { "opacity": 1, "y": 0 },
+      "transition": { "duration": 0.4, "ease": "easeOut" }
+    },
+    "stagger_children": {
+      "visible": {
+        "transition": { "staggerChildren": 0.05 }
+      }
+    },
+    "hover_lift": {
+      "whileHover": { "y": -2, "transition": { "duration": 0.2 } }
+    }
+  },
+  "icons": {
+    "library": "lucide-react",
+    "usage": "Use stroke-width 1.5 for a more premium, delicate appearance. Standard size 20px for nav, 24px for cards."
+  },
+  "media_urls": {
+    "login_background": {
+      "url": "https://images.pexels.com/photos/35879373/pexels-photo-35879373.jpeg",
+      "description": "Sleek black luxury car in a dark indoor showroom. Use as a full-cover background for the Login page with a heavy bg-black/60 overlay to ensure form legibility."
+    },
+    "car_placeholder_1": {
+      "url": "https://images.unsplash.com/photo-1560009306-b0f461259d53",
+      "description": "Gray luxury sedan. Use for the Vehicle Details popup placeholder image."
+    },
+    "car_placeholder_2": {
+      "url": "https://images.unsplash.com/photo-1678347096878-01a6000f8562",
+      "description": "Yellow sports car. Use for alternative vehicle displays or live camera feed placeholder overlays."
+    }
+  },
+  "testing": {
+    "required_attribute": "data-testid",
+    "convention": "kebab-case, role-based",
+    "examples": [
+      "login-submit-button",
+      "sidebar-nav-dashboard",
+      "stat-card-total-vehicles",
+      "recent-vehicles-table",
+      "vehicle-details-modal"
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Ensure all glassmorphism surfaces have an explicit border (e.g., border-white/10) to define edges against the dark background.",
+    "Do not use generic gray backgrounds for cards; always use the translucent bg-white/5 to maintain the premium glass effect.",
+    "Apply 'data-testid' to all buttons, navigation links, and major dashboard widgets.",
+    "Use Framer Motion to animate the dashboard cards staggering in on load.",
+    "Use Poppins font globally. Import it via Google Fonts in index.css if not present.",
+    "Charts should use a dark theme configuration matching #0F172A background with #2563EB as the primary series color.",
+    "The login page should feature the 'login_background' image taking up the full screen with a dark overlay, and the login form should be a centered glassmorphism card."
+  ]
+}
