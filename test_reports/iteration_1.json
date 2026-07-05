@@ -1,0 +1,32 @@
+{
+  "summary": "First-finish smoke pass for RDX Car Showroom. All critical backend endpoints and the primary frontend flow (login -> dashboard -> nav -> logout) work end-to-end. No blockers found.",
+  "tested_scope": ["backend", "frontend", "auth", "integration"],
+  "passed": [
+    "POST /api/auth/login admin/admin123 -> 200 with token + Admin user",
+    "POST /api/auth/login bad password -> 401",
+    "POST /api/auth/login manager -> 403 (admin-only portal)",
+    "GET /api/auth/me with Bearer -> 200; without token -> 403 (Not authenticated)",
+    "GET /api/dashboard/stats returns all 6 keys (today_entry, today_exit, cars_inside, total_vehicles, visitors_today, monthly_visitors), each with value/change/trend",
+    "GET /api/vehicles?status=inside returns array; search/date filters supported",
+    "POST /api/vehicles creates, GET /api/vehicles/{id} 200, PUT sets status=exited and auto-populates exit_time, DELETE removes, non-existent id -> 404",
+    "GET /api/analytics/overview returns daily(7), weekly(8), monthly(6), distribution(3)",
+    "GET /api/settings returns singleton with auto_delete_days=180; PUT updates fields",
+    "GET /api/users returns 4 users with NO password_hash; POST /api/users creates user with hashed password; DELETE /api/users/{id} works",
+    "GET /api/reports/export?period=daily&format=csv -> 200 text/csv, .csv Content-Disposition",
+    "GET /api/reports/export?period=daily&format=excel -> 200 xlsx mime, .xlsx filename",
+    "GET /api/reports/export?period=daily&format=pdf -> 200 application/pdf, .pdf filename",
+    "Frontend /login loads with data-testid inputs and Remember me + Forgot password",
+    "Login with admin/admin123 redirects off /login, localStorage.rdx_token set",
+    "Dashboard renders 6 stat cards, live-camera-card, recent-vehicles-card; sidebar has 9 nav links",
+    "Analytics page renders all 4 charts (chart-daily/weekly/monthly/distribution)",
+    "Vehicle Records, Settings (settings-company-name), Reports (3 export-daily-* buttons) pages load",
+    "Profile dropdown logout clears rdx_token and redirects to /login",
+    "No JS console errors during full nav flow"
+  ],
+  "failed": [],
+  "action_items": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "retest_needed": false,
+  "full_testing_deferred": true,
+  "notes": "Deep coverage (add/edit/delete via UI modals, users create via UI, actual file-download click assertion, 180-day auto-delete cron, camera/ANPR placeholders) deferred to full testing agent."
+}

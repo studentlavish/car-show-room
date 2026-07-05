@@ -1,54 +1,60 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
+import "./App.css";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider, useAuth } from "./context/AuthContext";
+import { Toaster } from "sonner";
+import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
+import LiveMonitoring from "./pages/LiveMonitoring";
+import VehicleRecords from "./pages/VehicleRecords";
+import EntryHistory from "./pages/EntryHistory";
+import ExitHistory from "./pages/ExitHistory";
+import Reports from "./pages/Reports";
+import Analytics from "./pages/Analytics";
+import Settings from "./pages/Settings";
+import Users from "./pages/Users";
+import DashboardLayout from "./layouts/DashboardLayout";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    <div>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
+const Protected = ({ children }) => {
+  const { user, loading } = useAuth();
+  if (loading) return (
+    <div className="min-h-screen bg-[#0F172A] flex items-center justify-center text-slate-400">
+      Loading…
     </div>
   );
+  if (!user) return <Navigate to="/login" replace />;
+  return children;
 };
 
 function App() {
   return (
     <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+      <AuthProvider>
+        <BrowserRouter>
+          <Toaster position="top-right" theme="dark" richColors />
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route
+              path="/"
+              element={
+                <Protected>
+                  <DashboardLayout />
+                </Protected>
+              }
+            >
+              <Route index element={<Dashboard />} />
+              <Route path="live" element={<LiveMonitoring />} />
+              <Route path="vehicles" element={<VehicleRecords />} />
+              <Route path="entry" element={<EntryHistory />} />
+              <Route path="exit" element={<ExitHistory />} />
+              <Route path="reports" element={<Reports />} />
+              <Route path="analytics" element={<Analytics />} />
+              <Route path="settings" element={<Settings />} />
+              <Route path="users" element={<Users />} />
+            </Route>
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </BrowserRouter>
+      </AuthProvider>
     </div>
   );
 }
