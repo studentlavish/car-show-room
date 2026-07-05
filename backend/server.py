@@ -446,7 +446,7 @@ async def get_settings(current_user=Depends(get_current_user)):
     s = await db.settings.find_one({"id": "singleton"}, {"_id": 0})
     if not s:
         s = SettingsModel().model_dump()
-        await db.settings.insert_one(s)
+        await db.settings.insert_one(dict(s))
     return s
 
 
@@ -593,8 +593,11 @@ async def export_report(
             headers={"Content-Disposition": f"attachment; filename={filename_base}.pdf"},
         )
 
-
 # ---------------- App wiring ----------------
+
+
+    # Unreachable under Literal validation, but keeps static analysis happy.
+    raise HTTPException(status_code=400, detail="Unsupported export format")
 
 app.include_router(api_router)
 
